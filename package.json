@@ -1,0 +1,24 @@
+{
+  "name": "park-systems-feedback-form",
+  "version": "1.0.0",
+  "description": "Publication Feedback Form for Park Systems Corp",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.13"
+  },
+  "keywords": [
+    "feedback",
+    "form",
+    "nodemailer",
+    "express",
+    "park-systems"
+  ],
+  "author": "Park Systems",
+  "license": "ISC"
+}

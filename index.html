@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publication Feedback | Park Systems</title>
+    <meta name="description" content="Submit publication feedback directly to the Park Systems documentation team. Help us improve your experience with our products.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons (CDN) for premium UI icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Main Card -->
+        <main class="form-card">
+            <!-- Header section -->
+            <header class="form-header">
+                <div class="header-logo-section">
+                    <img src="visualizations/park_systems_logo.png" alt="Park Systems Logo" class="brand-logo" onerror="this.src='https://via.placeholder.com/200x70?text=Park+Systems'">
+                </div>
+                <!-- Control Panel (Theme Toggle inside header) -->
+                <div class="header-controls">
+                    <button id="theme-toggle" class="control-btn" title="Toggle Dark/Light Mode" aria-label="Toggle theme">
+                        <i data-lucide="sun" class="sun-icon"></i>
+                        <i data-lucide="moon" class="moon-icon"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <header class="form-title-area">
+                <div class="header-title-section">
+                    <h1 id="main-title">Publication Feedback</h1>
+                    <p class="subtitle">What do you think of our documentation? Your comments help us to improve your experience with our products.</p>
+                    <p class="thank-you">Thank you for taking the time to provide us feedback.</p>
+                    <p class="instruction-text">Please complete this form and send by clicking <strong>Submit</strong>. To attach a file, click the paper clip icon in the left panel of the original PDF, or upload below.</p>
+                </div>
+            </header>
+
+            <hr class="header-divider">
+
+            <!-- Main Feedback Form -->
+            <form id="feedback-form" novalidate>
+                <!-- Hidden inputs for Web3Forms configuration -->
+                <input type="hidden" name="access_key" id="web3forms-access-key">
+                <input type="hidden" name="subject" value="[Feedback] Publication Feedback Submission">
+                <input type="hidden" name="from_name" value="Park Systems Feedback Portal">
+                <input type="checkbox" name="botcheck" style="display: none;">
+
+                <!-- Section 1: Publication Info -->
+                <section class="form-section">
+                    <div class="input-group floating-label-group">
+                        <input type="text" id="pub-title" name="Publication Title" placeholder=" " required autocomplete="off">
+                        <label for="pub-title">Publication Title</label>
+                        <span class="error-msg" id="pub-title-error">Publication Title is required.</span>
+                    </div>
+
+                    <div class="input-group floating-label-group">
+                        <input type="text" id="pub-number" name="Publication Number" placeholder=" " required autocomplete="off">
+                        <label for="pub-number">Publication number</label>
+                        <span class="error-msg" id="pub-number-error">Publication number is required.</span>
+                    </div>
+                </section>
+
+                <!-- Section 2: Feedback Comments (Checkbox Categories) -->
+                <section class="form-section category-section">
+                    <div class="section-banner">Feedback Comments</div>
+                    <div class="checkbox-grid">
+                        <!-- Column 1 -->
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Technical Data" id="chk-tech-data">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Technical Data</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Illustration" id="chk-illustration">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Illustration</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Feature" id="chk-feature">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Feature</span>
+                            </label>
+                        </div>
+                        
+                        <!-- Column 2 -->
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Example" id="chk-example">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Example</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Guideline" id="chk-guideline">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Guideline</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Link/Navigation" id="chk-navigation">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Link/Navigation</span>
+                            </label>
+                        </div>
+
+                        <!-- Column 3 -->
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Explanation" id="chk-explanation">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Explanation</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Definition" id="chk-definition">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Definition</span>
+                            </label>
+                        </div>
+                        <div class="checkbox-item">
+                            <label class="custom-checkbox">
+                                <input type="checkbox" name="Other" id="chk-other">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Other</span>
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Detailed Comments & Severity -->
+                <section class="form-section text-comments-section">
+                    <div class="section-banner">Comments / Additional Notes</div>
+                    <div class="textarea-container">
+                        <textarea id="comments-area" name="Comments" placeholder="Please enter your detailed comments here..." rows="6"></textarea>
+                        
+                        <!-- Severity options embedded inside or relative to comments -->
+                        <div class="severity-container">
+                            <span class="severity-label">Severity:</span>
+                            <div class="radio-group-horizontal">
+                                <label class="custom-radio">
+                                    <input type="radio" name="Severity" value="Critical" id="sev-critical">
+                                    <span class="radiomark"></span>
+                                    <span class="label-text">Critical</span>
+                                </label>
+                                <label class="custom-radio">
+                                    <input type="radio" name="Severity" value="Moderate" id="sev-moderate">
+                                    <span class="radiomark"></span>
+                                    <span class="label-text">Moderate</span>
+                                </label>
+                                <label class="custom-radio">
+                                    <input type="radio" name="Severity" value="minor" id="sev-minor">
+                                    <span class="radiomark"></span>
+                                    <span class="label-text">Minor</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <hr class="section-divider">
+
+                <!-- Section 4: Contact Info & Follow Up -->
+                <section class="form-section contact-followup-grid">
+                    <!-- Left: Tell us about yourself -->
+                    <div class="contact-sub-section">
+                        <h3 class="sub-section-title">Tell us about yourself:</h3>
+                        <div class="input-grid">
+                            <div class="input-group floating-label-group">
+                                <input type="text" id="usr-name" name="Name" placeholder=" " required autocomplete="name">
+                                <label for="usr-name">Name</label>
+                                <span class="error-msg" id="usr-name-error">Name is required.</span>
+                            </div>
+                            <div class="input-group floating-label-group">
+                                <input type="text" id="usr-company" name="Company/Institution" placeholder=" " required autocomplete="organization">
+                                <label for="usr-company">Company/Institution</label>
+                                <span class="error-msg" id="usr-company-error">Company/Institution is required.</span>
+                            </div>
+                            <div class="input-group floating-label-group">
+                                <input type="text" id="usr-country" name="Country" placeholder=" " required autocomplete="country-name">
+                                <label for="usr-country">Country</label>
+                                <span class="error-msg" id="usr-country-error">Country is required.</span>
+                            </div>
+                            <div class="input-group floating-label-group">
+                                <input type="email" id="usr-email" name="Email" placeholder=" " required autocomplete="email">
+                                <label for="usr-email">E-mail</label>
+                                <span class="error-msg" id="usr-email-error">Please enter a valid email address.</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: May we contact you? -->
+                    <div class="contact-sub-section contact-permission-section">
+                        <h3 class="sub-section-title">May we contact you regarding your comments?</h3>
+                        <div class="radio-group-vertical">
+                            <label class="custom-radio">
+                                <input type="radio" name="contact agreement" value="No" id="contact-no" checked>
+                                <span class="radiomark"></span>
+                                <span class="label-text">No, there is no need to contact me.</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="contact agreement" value="Email" id="contact-email">
+                                <span class="radiomark"></span>
+                                <span class="label-text">Yes, please email me.</span>
+                            </label>
+                            <label class="custom-radio">
+                                <input type="radio" name="contact agreement" value="Call" id="contact-call">
+                                <span class="radiomark"></span>
+                                <span class="label-text">Yes, please call me.</span>
+                            </label>
+                        </div>
+
+                        <!-- Conditional Phone Number Field -->
+                        <div class="input-group floating-label-group hidden-field" id="phone-field-container">
+                            <input type="tel" id="usr-phone" name="Phone" placeholder=" " autocomplete="tel">
+                            <label for="usr-phone">Contact Information (Phone Number)</label>
+                            <span class="error-msg" id="usr-phone-error">Phone number is required.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Actions section -->
+                <footer class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="btn-submit">
+                        <span class="btn-text">Submit</span>
+                        <div class="spinner" id="submit-spinner" style="display: none;"></div>
+                    </button>
+                    <button type="button" class="btn btn-secondary" id="btn-clear">
+                        Clear Form
+                    </button>
+                </footer>
+            </form>
+
+            <!-- Footer section -->
+            <footer class="page-footer">
+                <div class="footer-email">
+                    If you are unable to Submit, save this page and email to <a href="mailto:tw@parksystems.com" class="link-styled" id="tw-email-link">tw@parksystems.com</a>
+                </div>
+                <div class="footer-copyright">
+                    Copyright &copy; <span id="current-year">2026</span> Park Systems Corp. All rights reserved.
+                </div>
+            </footer>
+        </main>
+    </div>
+
+
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Configuration and Logic Scripts -->
+    <script src="config.js"></script>
+    <script src="index.js"></script>
+</body>
+</html>
